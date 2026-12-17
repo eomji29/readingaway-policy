@@ -1,0 +1,148 @@
+Reading A Way 개인정보처리방침 (Privacy Policy)
+앱 이름: Reading A Way (com.minimani.readingaway)
+시행일자: 2026년 12월 17일
+
+========================================
+[한국어] 개인정보처리방침
+========================================
+
+1. 총칙
+본 개인정보처리방침은 모바일 애플리케이션 Reading A Way(패키지명: com.minimani.readingaway, 이하 "앱")가 사용자의 개인정보 및 기기 데이터를 어떻게 수집, 이용, 보관, 공유 및 보호하는지 투명하게 안내하기 위해 작성되었습니다.
+
+※ 핵심 요약
+Reading A Way는 별도의 회원가입이나 로그인을 요구하지 않으며, 개발자가 운영하는 별도 서버에 사용자의 타로 질문이나 리딩 기록을 저장하지 않습니다. 모든 리딩 기록과 설정은 사용자 기기 내부에만 저장됩니다.
+
+2. 기기 내에 로컬 저장되는 데이터 (개발자 서버 미전송)
+앱의 핵심 기능을 제공하기 위해 다음 데이터는 사용자 기기 내부(Room 데이터베이스 및 Jetpack DataStore)에만 저장되며, Android 시스템 클라우드 백업(allowBackup=false)에서 제외됩니다.
+- 타로 리딩 기록(뽑은 카드, 방향, 스프레드 유형, 사용자가 입력한 고민 질문, 생성된 해석 텍스트, 리딩 일시)
+- 메이저 아르카나 22장 도감 해금 현황
+- 앱 환경설정(언어 설정, 햅틱·사운드 토글, 매일 오전 9시 알림 설정, 사용자가 직접 입력한 선택적 Gemini API 키)
+
+3. 제3자 서비스 연동 및 데이터 공유
+앱은 광고 제공 및 선택적 AI 해석 기능을 위해 아래의 제3자 서비스(SDK/API)를 사용합니다. 전송되는 모든 네트워크 데이터는 HTTPS(TLS)로 암호화됩니다.
+
+1) Google AdMob (광고 네트워크)
+- 처리/공유 데이터: 광고 ID(AAID), 기기 정보, IP 주소(대략적 위치 추정 포함), 앱 상호작용 및 광고 진단 데이터
+- 이용 목적: 보상형 광고(보충 카드 열기 등) 제공, 광고 성과 측정 및 부정행위 방지
+- Google 개인정보처리방침: https://policies.google.com/privacy
+- Google AdMob 정책: https://support.google.com/admob/answer/6128543
+
+2) Google Gemini API (선택 기능: 사용자가 직접 API 키를 등록한 경우에 한함)
+- 처리/공유 데이터: 사용자가 입력한 고민 질문/선택 주제, 뽑힌 타로 카드 정보, 앱 언어 설정
+- 이용 목적: 사용자 요청에 따른 AI 타로 해석 생성 (generativelanguage.googleapis.com 직접 호출)
+- Google Gemini API 약관: https://ai.google.dev/gemini-api/terms
+
+※ 온디바이스 AI(Gemini Nano / ML Kit GenAI) 및 오프라인 리딩
+사용자가 Gemini API 키를 등록하지 않은 경우, 지원 기기에서는 Android AICore 기반 온디바이스 AI(Gemini Nano) 또는 앱 내장 클래식 타로 엔진이 기기 내부에서 동작하며 질문 텍스트가 외부 서버로 전송되지 않습니다.
+
+4. 앱이 사용하는 기기 권한
+- 인터넷(INTERNET): 보상형 광고 로드 및 (사용자가 API 키를 등록한 경우) Gemini API 리딩 요청에 사용됩니다.
+- 알림(POST_NOTIFICATIONS, 선택): 사용자가 설정에서 '매일 오전 9시 오늘의 카드 알림'을 켠 경우에만 요청되며, 언제든 해제할 수 있습니다.
+- 부팅 완료 수신(RECEIVE_BOOT_COMPLETED): 기기 재부팅 후 사용자가 켜 둔 매일 알림 예약을 복원하는 용도로만 사용됩니다.
+- 공유 기능(임시 캐시 이미지): 사용자가 직접 '공유하기' 버튼을 누른 경우에만 리딩 포스터 이미지를 기기 임시 캐시에 생성하여 Android 시스템 공유 시트로 전달합니다.
+
+5. 데이터 보관 기간 및 삭제 방법
+- 앱 내 삭제: 앱 내 [설정 > 모든 리딩 기록 삭제] 메뉴를 통해 저장된 모든 타로 기록과 도감 진행 데이터를 즉시 삭제할 수 있습니다.
+- API 키 삭제: 설정 화면에서 등록한 Gemini API 키를 언제든 삭제할 수 있습니다.
+- 완전 삭제: 기기에서 앱을 삭제(언인스톨)하면 기기 내에 저장된 모든 로컬 데이터가 영구적으로 제거됩니다.
+- 맞춤형 광고 제어: Android 기기의 [설정 > Google > 광고]에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
+
+6. 아동의 개인정보 보호
+본 앱은 만 14세 미만(해외의 경우 만 13세 미만 또는 해당 국가의 관련 법령상 아동 기준) 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.
+
+7. 면책 고지
+본 앱이 제공하는 타로 리딩 및 해석은 자기 성찰과 참고·엔터테인먼트 목적이며, 전문적인 의료, 법률, 재무 또는 심리 상담을 대체하지 않습니다.
+
+8. 개인정보처리방침의 변경 및 문의처
+관련 법령 또는 서비스 변경에 따라 본 방침이 수정될 수 있으며, 변경 시 본 웹페이지를 통해 고지합니다.
+- 앱 이름: Reading A Way
+- 문의 이메일: eomji29@gmail.com
+- 시행일자: 2026년 12월 17일
+
+
+========================================
+[English] Privacy Policy
+========================================
+
+1. Overview
+This Privacy Policy explains how Reading A Way (package name: com.minimani.readingaway, "the App") collects, uses, stores, shares, and protects user and device data.
+
+Summary: Reading A Way does not require account registration or login, and the developer does not operate backend servers that store your tarot questions or reading history. All reading history and preferences are stored locally on your device.
+
+2. Data Stored Locally on Your Device
+The following data is stored exclusively on your device (Room database and Jetpack DataStore) with Android cloud backup disabled (allowBackup=false):
+- Tarot reading history (drawn cards, orientation, spread type, optional questions entered by you, generated interpretations, timestamps)
+- Major Arcana encyclopedia unlock progress
+- App preferences (language, haptics/sound toggles, daily 9:00 AM reminder setting, and any optional Gemini API key you voluntarily enter)
+
+3. Third-Party Services & Data Sharing
+All network transmissions are encrypted in transit via HTTPS/TLS.
+
+1) Google AdMob (Advertising Provider)
+- Data processed/shared: Advertising ID (AAID), device information and diagnostics, IP address (approximate location), ad interaction events
+- Purpose: Delivering rewarded ads (e.g., unlocking clarifier cards), measurement, and fraud prevention
+- Google Privacy Policy: https://policies.google.com/privacy
+- Google AdMob Policies: https://support.google.com/admob/answer/6128543
+
+2) Google Gemini API (Optional — only if you enter your own API key)
+- Data processed/shared: Your tarot question/selected topic, drawn card names/orientations, selected language
+- Purpose: Generating AI tarot interpretations directly via generativelanguage.googleapis.com
+- Google Gemini API Terms: https://ai.google.dev/gemini-api/terms
+
+On-Device AI (Gemini Nano / ML Kit GenAI) & Offline Readings:
+If you do not provide a Gemini API key, readings run locally on your device using Android AICore / Gemini Nano (on supported devices) or the built-in classic tarot engine without sending your question text to external servers.
+
+4. Device Permissions
+- INTERNET: Used to load AdMob rewarded ads and (when configured by you) request Gemini API readings.
+- POST_NOTIFICATIONS (optional): Requested only when you enable the daily 9:00 AM reminder in Settings.
+- RECEIVE_BOOT_COMPLETED: Used strictly to reschedule your enabled daily reminder after a device restart.
+- Sharing (temporary cache): Used only when you tap Share to render a reading poster image for the Android system share sheet.
+
+5. Data Retention & Deletion
+- In-App Deletion: Go to Settings > Clear All Reading History to delete all saved readings and encyclopedia progress anytime.
+- API Key Removal: Remove your optional Gemini API key anytime in Settings.
+- Uninstall: Uninstalling the App permanently removes all locally stored app data.
+- Ad Controls: Reset or delete your Advertising ID in Android Settings > Google > Ads.
+
+6. Children's Privacy
+The App is not directed to children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children.
+
+7. Disclaimer
+Tarot readings in Reading A Way are for self-reflection and entertainment purposes only and do not substitute for medical, legal, financial, or professional mental health advice.
+
+8. Changes & Contact Us
+Updates to this Privacy Policy will be posted on this page.
+- App: Reading A Way
+- Email: eomji29@gmail.com
+- Effective Date: December 17, 2026
+
+
+========================================
+[日本語] プライバシーポリシー
+========================================
+
+本アプリ「Reading A Way」（com.minimani.readingaway）は会員登録・ログイン不要であり、タロットの質問やリーディング履歴を開発者サーバーに保存しません。すべての履歴・設定は端末内にのみ保存されます。
+- 第三者サービス: リワード広告配信のため Google AdMob（広告ID・端末情報・IP等）を利用します（https://policies.google.com/privacy）。ユーザーが任意で Gemini API キーを登録した場合のみ、質問・カード情報が Google Gemini API へ HTTPS 暗号化送信されます。未登録時は端末内 AI（Gemini Nano 対応機種）またはオフラインエンジンで動作します。
+- 権限: INTERNET、POST_NOTIFICATIONS（任意・毎日通知用）、RECEIVE_BOOT_COMPLETED（再起動後の通知復元用）。
+- データ削除: アプリ内の [設定 > すべてのリーディング履歴を削除] またはアンインストールにより全データを削除できます。13歳未満の児童を対象としていません。
+- お問い合わせ: eomji29@gmail.com（施行日: 2026年12月17日）
+
+
+========================================
+[繁體中文] 隱私權政策
+========================================
+
+本應用程式「Reading A Way」（com.minimani.readingaway）無須註冊或登入，開發者不營運儲存您塔羅問題或解牌紀錄的伺服器，所有紀錄與設定均僅儲存在您的裝置本機中。
+- 第三方服務：本應用程式使用 Google AdMob 提供獎勵廣告（可能處理廣告 ID、裝置資訊、IP 與互動資料，詳見 https://policies.google.com/privacy）。僅在您於設定中自行輸入 Gemini API 金鑰時，才會透過 HTTPS 將問題與抽牌資訊傳送至 Google Gemini API；未輸入時則使用本機 Gemini Nano 或內建離線引擎。
+- 權限與刪除：僅使用 INTERNET、POST_NOTIFICATIONS（選用每日提醒）及 RECEIVE_BOOT_COMPLETED。您可隨時於 [設定 > 清除所有解牌紀錄] 或移除應用程式以刪除資料。本應用程式不以未滿 13 歲之兒童為對象。
+- 聯絡信箱：eomji29@gmail.com（生效日期：2026年12月17日）
+
+
+========================================
+[简体中文] 隐私政策
+========================================
+
+本应用“Reading A Way”（com.minimani.readingaway）无需注册或登录，开发者不运营存储您塔罗问题或解读记录的服务器，所有记录与偏好设置仅保存在您的设备本地。
+- 第三方服务：本应用使用 Google AdMob 提供激励广告（可能处理广告 ID、设备信息、IP 及互动数据，详见 https://policies.google.com/privacy）。仅在您于设置中自愿输入个人 Gemini API 密钥时，才会通过 HTTPS 将问题与抽牌信息发送至 Google Gemini API；未输入时则使用本地 Gemini Nano 或内置离线引擎。
+- 权限与删除：仅使用 INTERNET、POST_NOTIFICATIONS（可选每日提醒）及 RECEIVE_BOOT_COMPLETED。您可随时在 [设置 > 清除所有解读记录] 或卸载应用以删除数据。本应用不面向 13 岁以下儿童。
+- 联系邮箱：eomji29@gmail.com（生效日期：2026年12月17日）
