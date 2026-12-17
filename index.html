@@ -143,4 +143,347 @@
         App: <strong>Reading A Way</strong> (<code>com.minimani.readingaway</code>) &nbsp;|&nbsp;
         Effective Date: <strong>2026-12-17</strong>
       </p>
-      <div class="lang-bar" role="
+      <div class="lang-bar" role="tablist" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="ko" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="zh-Hant" onclick="setLang('zh-Hant')">繁體中文</button>
+        <button class="lang-btn" data-lang="zh-Hans" onclick="setLang('zh-Hans')">简体中文</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== KOREAN ==================== -->
+      <section class="policy-section active" data-lang="ko" lang="ko">
+        <h2>1. 총칙</h2>
+        <p>
+          본 개인정보처리방침은 모바일 애플리케이션 <strong>Reading A Way</strong>(패키지명: <code>com.minimani.readingaway</code>, 이하 "앱")가
+          사용자의 개인정보 및 기기 데이터를 어떻게 수집, 이용, 보관, 공유 및 보호하는지 투명하게 안내하기 위해 작성되었습니다.
+        </p>
+        <div class="callout">
+          <strong>핵심 요약:</strong> Reading A Way는 별도의 회원가입이나 로그인을 요구하지 않으며, 개발자가 운영하는 별도 서버에 사용자의 타로 질문이나 리딩 기록을 저장하지 않습니다. 모든 리딩 기록과 설정은 사용자 기기 내부에만 저장됩니다.
+        </div>
+
+        <h2>2. 기기 내에 로컬 저장되는 데이터 (개발자 서버 미전송)</h2>
+        <p>앱의 핵심 기능을 제공하기 위해 다음 데이터는 사용자 기기 내부(Room 데이터베이스 및 Jetpack DataStore)에만 저장되며, Android 시스템 클라우드 백업(<code>allowBackup=false</code>)에서 제외됩니다.</p>
+        <ul>
+          <li>타로 리딩 기록(뽑은 카드, 방향, 스프레드 유형, 사용자가 입력한 고민 질문, 생성된 해석 텍스트, 리딩 일시)</li>
+          <li>메이저 아르카나 22장 도감 해금 현황</li>
+          <li>앱 환경설정(언어 설정, 햅틱·사운드 토글, 매일 오전 9시 알림 설정, 사용자가 직접 입력한 선택적 Gemini API 키)</li>
+        </ul>
+
+        <h2>3. 제3자 서비스 연동 및 데이터 공유</h2>
+        <p>앱은 광고 제공 및 선택적 AI 해석 기능을 위해 아래의 제3자 서비스(SDK/API)를 사용합니다. 전송되는 모든 네트워크 데이터는 HTTPS(TLS)로 암호화됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>제3자 서비스</th>
+                <th>공유/처리 데이터 유형</th>
+                <th>이용 목적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google AdMob</strong><br />(광고 네트워크)</td>
+                <td>광고 ID(AAID), 기기 정보, IP 주소(대략적 위치 추정 포함), 앱 상호작용 및 광고 진단 데이터</td>
+                <td>보상형 광고(보충 카드 열기 등) 제공, 광고 성과 측정 및 부정행위 방지</td>
+              </tr>
+              <tr>
+                <td><strong>Google Gemini API</strong><br />(선택 기능: 사용자가 직접 API 키를 등록한 경우에 한함)</td>
+                <td>사용자가 입력한 고민 질문/선택 주제, 뽑힌 타로 카드 정보, 앱 언어 설정</td>
+                <td>사용자 요청에 따른 AI 타로 해석 생성 (<code>generativelanguage.googleapis.com</code> 직접 호출)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+          <li>Google AdMob 정책 안내: <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">https://support.google.com/admob/answer/6128543</a></li>
+          <li>Google Gemini API 약관: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        </ul>
+        <p>
+          <strong>온디바이스 AI (Gemini Nano / ML Kit GenAI) 및 오프라인 리딩:</strong>
+          사용자가 Gemini API 키를 등록하지 않은 경우, 지원 기기에서는 Android AICore 기반 온디바이스 AI(Gemini Nano) 또는 앱 내장 클래식 타로 엔진이 기기 내부에서 동작하며 질문 텍스트가 외부 서버로 전송되지 않습니다.
+        </p>
+
+        <h2>4. 앱이 사용하는 기기 권한</h2>
+        <ul>
+          <li><strong>인터넷(<code>INTERNET</code>):</strong> 보상형 광고 로드 및 (사용자가 API 키를 등록한 경우) Gemini API 리딩 요청에 사용됩니다.</li>
+          <li><strong>알림(<code>POST_NOTIFICATIONS</code>, 선택):</strong> 사용자가 설정에서 '매일 오전 9시 오늘의 카드 알림'을 켠 경우에만 요청되며, 언제든 해제할 수 있습니다.</li>
+          <li><strong>부팅 완료 수신(<code>RECEIVE_BOOT_COMPLETED</code>):</strong> 기기 재부팅 후 사용자가 켜 둔 매일 알림 예약을 복원하는 용도로만 사용됩니다.</li>
+          <li><strong>공유 기능(임시 캐시 이미지):</strong> 사용자가 직접 '공유하기' 버튼을 누른 경우에만 리딩 포스터 이미지를 기기 임시 캐시에 생성하여 Android 시스템 공유 시트로 전달합니다.</li>
+        </ul>
+
+        <h2>5. 데이터 보관 기간 및 삭제 방법</h2>
+        <ul>
+          <li><strong>앱 내 삭제:</strong> 앱 내 <strong>[설정 &gt; 모든 리딩 기록 삭제]</strong> 메뉴를 통해 저장된 모든 타로 기록과 도감 진행 데이터를 즉시 삭제할 수 있습니다.</li>
+          <li><strong>API 키 삭제:</strong> 설정 화면에서 등록한 Gemini API 키를 언제든 삭제할 수 있습니다.</li>
+          <li><strong>완전 삭제:</strong> 기기에서 앱을 삭제(언인스톨)하면 기기 내에 저장된 모든 로컬 데이터가 영구적으로 제거됩니다.</li>
+          <li><strong>맞춤형 광고 제어:</strong> Android 기기의 <em>[설정 &gt; Google &gt; 광고]</em>에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+        </ul>
+
+        <h2>6. 아동의 개인정보 보호</h2>
+        <p>
+          본 앱은 만 14세 미만(해외의 경우 만 13세 미만 또는 해당 국가의 관련 법령상 아동 기준) 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.
+        </p>
+
+        <h2>7. 면책 고지</h2>
+        <p>
+          본 앱이 제공하는 타로 리딩 및 해석은 자기 성찰과 참고·엔터테인먼트 목적이며, 전문적인 의료, 법률, 재무 또는 심리 상담을 대체하지 않습니다.
+        </p>
+
+        <h2>8. 개인정보처리방침의 변경 및 문의처</h2>
+        <p>
+          관련 법령 또는 서비스 변경에 따라 본 방침이 수정될 수 있으며, 변경 시 본 웹페이지를 통해 고지합니다. 개인정보 보호와 관련한 문의는 아래 연락처로 보내주시기 바랍니다.
+        </p>
+        <div class="callout">
+          <strong>개발자 / 개인정보 보호 문의:</strong><br />
+          앱 이름: Reading A Way<br />
+          이메일: <a href="mailto:eomji29@gmail.com">eomji29@gmail.com</a><br />
+          시행일자: 2026년 12월 17일
+        </div>
+      </section>
+
+      <!-- ==================== ENGLISH ==================== -->
+      <section class="policy-section" data-lang="en" lang="en">
+        <h2>1. Overview</h2>
+        <p>
+          This Privacy Policy explains how <strong>Reading A Way</strong> (package name: <code>com.minimani.readingaway</code>, "the App")
+          collects, uses, stores, shares, and protects user and device data.
+        </p>
+        <div class="callout">
+          <strong>Summary:</strong> Reading A Way does not require account registration or login, and the developer does not operate backend servers that store your tarot questions or reading history. Your reading history and preferences are stored locally on your device.
+        </div>
+
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>The following data is stored exclusively on your device (using Android Room database and Jetpack DataStore) with Android cloud backup disabled (<code>allowBackup=false</code>):</p>
+        <ul>
+          <li>Tarot reading history (drawn cards, orientation, spread type, optional questions you enter, generated interpretations, timestamps)</li>
+          <li>Major Arcana encyclopedia unlock progress</li>
+          <li>App preferences (language selection, haptics/sound toggles, daily 9:00 AM reminder setting, and any optional Gemini API key you voluntarily enter)</li>
+        </ul>
+
+        <h2>3. Third-Party Services &amp; Data Sharing</h2>
+        <p>To serve rewarded ads and provide optional cloud AI interpretations, the App integrates with the following third-party services. All data transmitted over the network is encrypted in transit via HTTPS/TLS.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Third-Party Provider</th>
+                <th>Types of Data Processed / Shared</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Google AdMob</strong><br />(Advertising Provider)</td>
+                <td>Advertising ID (AAID), device identifiers and diagnostics, IP address (approximate location), ad interaction events</td>
+                <td>Delivering rewarded ads (e.g., unlocking clarifier cards), measurement, and fraud prevention</td>
+              </tr>
+              <tr>
+                <td><strong>Google Gemini API</strong><br />(Optional — only if you enter your own API key)</td>
+                <td>Your tarot question/selected topic, drawn card names/orientations, selected language</td>
+                <td>Generating personalized AI tarot interpretations directly via <code>generativelanguage.googleapis.com</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a></li>
+          <li>Google AdMob Policies: <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">https://support.google.com/admob/answer/6128543</a></li>
+          <li>Google Gemini API Terms: <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/terms</a></li>
+        </ul>
+        <p>
+          <strong>On-Device AI (Gemini Nano / ML Kit GenAI) &amp; Offline Readings:</strong>
+          If you do not provide a Gemini API key, readings are processed locally on your device using Android AICore / Gemini Nano (on supported devices) or the built-in classic tarot engine without sending your question text to external servers.
+        </p>
+
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Internet (<code>INTERNET</code>):</strong> Used to load AdMob rewarded ads and (when configured by you) request Gemini API readings.</li>
+          <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, optional):</strong> Requested only when you enable the optional daily 9:00 AM tarot reminder in Settings.</li>
+          <li><strong>Receive Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used strictly to reschedule your enabled daily reminder after a device restart.</li>
+          <li><strong>Sharing (temporary cache):</strong> When you explicitly tap Share, the App renders a reading poster image to temporary cache and hands it to the Android system share sheet.</li>
+        </ul>
+
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <ul>
+          <li><strong>In-App Deletion:</strong> Open <strong>Settings &gt; Clear All Reading History</strong> to permanently delete all saved readings and encyclopedia progress at any time.</li>
+          <li><strong>API Key Removal:</strong> Remove your optional Gemini API key anytime in Settings.</li>
+          <li><strong>Uninstall:</strong> Uninstalling the App removes all locally stored app data from your device.</li>
+          <li><strong>Ad Controls:</strong> You can reset or delete your Advertising ID in Android <em>Settings &gt; Google &gt; Ads</em>.</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>
+          The App is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children.
+        </p>
+
+        <h2>7. Disclaimer</h2>
+        <p>
+          Tarot readings provided by Reading A Way are intended for self-reflection and entertainment only and do not constitute medical, legal, financial, or professional mental health advice.
+        </p>
+
+        <h2>8. Changes &amp; Contact Us</h2>
+        <p>
+          We may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date. If you have questions regarding privacy, please contact us:
+        </p>
+        <div class="callout">
+          <strong>Developer Contact:</strong><br />
+          App: Reading A Way<br />
+          Email: <a href="mailto:eomji29@gmail.com">eomji29@gmail.com</a><br />
+          Effective Date: December 17, 2026
+        </div>
+      </section>
+
+      <!-- ==================== JAPANESE ==================== -->
+      <section class="policy-section" data-lang="ja" lang="ja">
+        <h2>1. 基本方針</h2>
+        <p>
+          本プライバシーポリシーは、モバイルアプリ <strong>Reading A Way</strong>（パッケージ名: <code>com.minimani.readingaway</code>、以下「本アプリ」）におけるユーザーデータおよび端末データの取り扱いについて説明するものです。
+        </p>
+        <div class="callout">
+          <strong>概要:</strong> 本アプリは会員登録やログインを必要とせず、開発者が運営する外部サーバーにタロットの質問やリーディング履歴を保存しません。すべての履歴・設定はお使いの端末内にのみ保存されます。
+        </div>
+
+        <h2>2. 端末内に保存されるデータ</h2>
+        <ul>
+          <li>タロットリーディング履歴（引いたカード、正逆、入力した相談内容、解釈結果、日時）</li>
+          <li>大アルカナ図鑑の解放状況</li>
+          <li>アプリ設定（言語、ハプティクス・サウンド、毎日午前9時の通知設定、任意で登録した Gemini API キー）</li>
+        </ul>
+
+        <h2>3. 第三者サービスの利用とデータ共有</h2>
+        <p>本アプリは以下の第三者サービスを利用しています。ネットワーク通信はすべて HTTPS/TLS により暗号化されます。</p>
+        <ul>
+          <li><strong>Google AdMob（広告配信）:</strong> リワード広告（補足カードの解放など）の配信・効果測定・不正防止のため、広告 ID、端末情報、IP アドレス、広告インタラクション情報が Google により処理される場合があります。(<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>)</li>
+          <li><strong>Google Gemini API（任意機能）:</strong> ユーザーがご自身の Gemini API キーを設定画面に登録した場合のみ、入力した質問・選択したカード情報・言語設定が Google Gemini API へ直接送信されます。キー未登録時は端末内 AI（Gemini Nano 対応機種）またはオフラインエンジンで動作します。</li>
+        </ul>
+
+        <h2>4. 利用する権限</h2>
+        <ul>
+          <li><code>INTERNET</code>: 広告の読み込みおよび（API キー登録時の）Gemini API 通信</li>
+          <li><code>POST_NOTIFICATIONS</code>（任意）: 毎日午前9時のタロット通知を有効にした場合のみ使用</li>
+          <li><code>RECEIVE_BOOT_COMPLETED</code>: 端末再起動後に有効な通知スケジュールを復元するためのみに使用</li>
+        </ul>
+
+        <h2>5. データの削除・お問い合わせ</h2>
+        <p>
+          アプリ内の <strong>[設定 &gt; すべてのリーディング履歴を削除]</strong> からいつでも履歴を削除できます。またアプリをアンインストールすることで端末内の全データが削除されます。本アプリは 13 歳未満の児童を対象としていません。
+        </p>
+        <div class="callout">
+          <strong>お問い合わせ:</strong><br />
+          アプリ名: Reading A Way<br />
+          メール: <a href="mailto:eomji29@gmail.com">eomji29@gmail.com</a><br />
+          施行日: 2026年12月17日
+        </div>
+      </section>
+
+      <!-- ==================== TRADITIONAL CHINESE ==================== -->
+      <section class="policy-section" data-lang="zh-Hant" lang="zh-Hant">
+        <h2>1. 總則</h2>
+        <p>
+          本隱私權政策說明行動應用程式 <strong>Reading A Way</strong>（套件名稱：<code>com.minimani.readingaway</code>，以下稱「本應用程式」）如何蒐集、使用、儲存與分享使用者及裝置資料。
+        </p>
+        <div class="callout">
+          <strong>重點摘要：</strong> 本應用程式不需註冊或登入帳號，開發者亦不營運儲存您塔羅問題或解牌紀錄的後端伺服器。所有紀錄與偏好設定均僅儲存在您的裝置本機中。
+        </div>
+
+        <h2>2. 儲存於裝置本機的資料</h2>
+        <ul>
+          <li>塔羅解牌紀錄（抽出的牌卡、正逆位、輸入的問題或主題、解讀內容與時間）</li>
+          <li>大阿爾克那圖鑑解鎖進度</li>
+          <li>應用程式設定（語言、觸覺與音效開關、每日上午 9 點提醒，以及您自行選擇輸入的 Gemini API 金鑰）</li>
+        </ul>
+
+        <h2>3. 第三方服務與資料分享</h2>
+        <p>所有網路傳輸均透過 HTTPS/TLS 加密。</p>
+        <ul>
+          <li><strong>Google AdMob（廣告服務）：</strong> 用於提供獎勵廣告（如解鎖補充牌）、衡量成效與防止詐欺，Google 可能會處理廣告 ID、裝置資訊、IP 位址與廣告互動資料。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>）</li>
+          <li><strong>Google Gemini API（選用功能）：</strong> 僅在您主動於設定中輸入個人 Gemini API 金鑰時，才會將您的問題、抽牌結果與語言設定直接傳送至 Google Gemini API。未設定金鑰時，將於支援裝置上使用本機 Gemini Nano 或內建離線引擎解析，不對外傳送問題內容。</li>
+        </ul>
+
+        <h2>4. 使用的裝置權限與資料刪除</h2>
+        <p>
+          本應用程式僅使用 <code>INTERNET</code>（載入廣告與選用 API 連線）、<code>POST_NOTIFICATIONS</code>（選用每日提醒）及 <code>RECEIVE_BOOT_COMPLETED</code>（重新開機後恢復提醒）。您可隨時在 <strong>[設定 &gt; 清除所有解牌紀錄]</strong> 刪除資料，或移除本應用程式以永久刪除所有本機資料。本應用程式不以未滿 13 歲之兒童為對象。
+        </p>
+        <div class="callout">
+          <strong>聯絡方式：</strong><br />
+          應用程式：Reading A Way<br />
+          電子郵件：<a href="mailto:eomji29@gmail.com">eomji29@gmail.com</a><br />
+          生效日期：2026年12月17日
+        </div>
+      </section>
+
+      <!-- ==================== SIMPLIFIED CHINESE ==================== -->
+      <section class="policy-section" data-lang="zh-Hans" lang="zh-Hans">
+        <h2>1. 总则</h2>
+        <p>
+          本隐私政策说明移动应用 <strong>Reading A Way</strong>（包名：<code>com.minimani.readingaway</code>，以下简称“本应用”）如何收集、使用、存储和共享用户及设备数据。
+        </p>
+        <div class="callout">
+          <strong>核心摘要：</strong> 本应用无需注册或登录账号，开发者也不运营存储您塔罗问题或解读记录的服务器。所有解读记录和偏好设置仅保存在您的设备本地。
+        </div>
+
+        <h2>2. 存储在设备本地的数据</h2>
+        <ul>
+          <li>塔罗解读记录（抽到的牌卡、正逆位、输入的问题或主题、解读内容及时间）</li>
+          <li>大阿卡纳图鉴解锁进度</li>
+          <li>应用偏好设置（语言、触觉与音效开关、每日上午 9 点提醒，以及您自愿输入的 Gemini API 密钥）</li>
+        </ul>
+
+        <h2>3. 第三方服务与数据共享</h2>
+        <p>所有网络传输均通过 HTTPS/TLS 加密。</p>
+        <ul>
+          <li><strong>Google AdMob（广告服务）：</strong> 用于提供激励广告（如解锁补充牌）、广告效果衡量及防作弊，Google 可能会处理广告 ID、设备信息、IP 地址及广告互动数据。（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隐私权政策</a>）</li>
+          <li><strong>Google Gemini API（可选功能）：</strong> 仅在您主动于设置中输入个人 Gemini API 密钥时，才会将您的问题、抽牌信息及语言设置直接发送至 Google Gemini API。未设置密钥时，将在支持设备上使用本地 Gemini Nano 或内置离线引擎解读，不会向外发送问题内容。</li>
+        </ul>
+
+        <h2>4. 使用的设备权限与数据删除</h2>
+        <p>
+          本应用仅使用 <code>INTERNET</code>（加载广告及可选 API 请求）、<code>POST_NOTIFICATIONS</code>（可选每日提醒）和 <code>RECEIVE_BOOT_COMPLETED</code>（设备重启后恢复提醒）。您可随时在 <strong>[设置 &gt; 清除所有解读记录]</strong> 中删除数据，或卸载应用以永久删除所有本地数据。本应用不面向 13 岁以下儿童。
+        </p>
+        <div class="callout">
+          <strong>联系方式：</strong><br />
+          应用名称：Reading A Way<br />
+          电子邮箱：<a href="mailto:eomji29@gmail.com">eomji29@gmail.com</a><br />
+          生效日期：2026年12月17日
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Reading A Way. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('.policy-section').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      document.documentElement.lang = lang;
+    }
+
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var supported = ['ko', 'en', 'ja', 'zh-Hant', 'zh-Hans'];
+      if (q && supported.indexOf(q) !== -1) {
+        setLang(q);
+        return;
+      }
+      var nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('ko')) setLang('ko');
+      else if (nav.startsWith('ja')) setLang('ja');
+      else if (nav.includes('tw') || nav.includes('hk') || nav.includes('mo') || nav.includes('hant')) setLang('zh-Hant');
+      else if (nav.startsWith('zh')) setLang('zh-Hans');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>
